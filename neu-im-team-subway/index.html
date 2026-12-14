@@ -173,8 +173,6 @@ details.lock{opacity:.45}
 {
 /* Links hier eintragen. Leer = Knopf ist grau („folgt“). */
 const LINKS={download:"https://drive.google.com/drive/folders/13bmqbHDmUdwWDAQrWNEaWp1qUof-Dx5a",abschluss:"",upload:"https://ckkreis1-my.sharepoint.com/:f:/g/personal/info_ckkreis_de/IgC3bURRrzfMR519RpXV2jq3Aa6im8aYeJAqQAX9jqo13TQ"};
-if(!/^https:\/\//.test(LINKS.abschluss)){const z=document.querySelector('[data-id="s9"]');if(z){const ol=z.closest("ol"),h=ol.previousElementSibling;ol.remove();if(h&&h.tagName==="H2")h.remove()}}
-for(const a of document.querySelectorAll('a[data-link="upload"]'))if(!/^https:\/\//.test(LINKS.upload)){const d=document.createElement("div");d.className="mail";d.innerHTML="📎 <b>So gibst du die Unterlagen ab:</b> Bring sie ausgefüllt und unterschrieben zu deiner Schichtleitung (Papier oder Fotos). Danach auf „Erledigt“ drücken.";a.replaceWith(d)}
 for(const a of document.querySelectorAll("a[data-link]")){
   const u=LINKS[a.dataset.link];
   if(/^https:\/\//.test(u)){a.href=u;a.target="_blank";a.rel="noopener"}
