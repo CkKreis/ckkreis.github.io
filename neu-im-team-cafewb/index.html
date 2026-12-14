@@ -65,6 +65,16 @@ details.lock{opacity:.45}
 .lock .lockhint{display:block}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
+<style>
+#upw .upl{display:block;margin-top:12px;font-weight:600;font-size:15px}
+#upw input#upname{display:block;width:100%;box-sizing:border-box;margin-top:6px;min-height:48px;border:1.5px solid #ccc;border-radius:10px;padding:0 12px;font-size:17px;font-family:inherit}
+#upw .upsel{background:#fff;color:var(--acc);border:2px solid var(--acc);cursor:pointer}
+#upw #upgo{width:100%;border:0;cursor:pointer;font-family:inherit}
+#upw #upgo:disabled{opacity:.5}
+#uplist{margin-top:8px;font-size:14px;line-height:1.5}
+#upmsg{margin-top:10px;font-weight:600;font-size:15px}
+#upmsg.ok{color:#1f7a1f}#upmsg.err{color:#b00020}
+</style>
 </head>
 <body>
 <header>
@@ -150,7 +160,16 @@ details.lock{opacity:.45}
     </ul>
     <p class="note">Benenne jede Datei mit deinem Namen, z. B. „Max-Mustermann-Ausweis“.</p>
     <a class="btn" id="ul" data-link="upload">Unterlagen hochladen</a>
-    <small>Deine Dateien sieht nur die Firmenleitung. Nach dem Hochladen das Microsoft-Fenster schließen, du bist dann wieder hier. Dann auf „Erledigt“ drücken.</small>
+    <small id="ulsmall">Deine Dateien sieht nur die Firmenleitung. Nach dem Hochladen das Microsoft-Fenster schließen, du bist dann wieder hier. Dann auf „Erledigt“ drücken.</small>
+    <div id="upw" hidden>
+      <label class="upl">Dein Vor- und Nachname<input id="upname" autocomplete="name" placeholder="z. B. Max Mustermann"></label>
+      <label class="btn upsel" for="upfiles">📷 Fotos / Dateien auswählen</label>
+      <input type="file" id="upfiles" multiple accept="image/*,application/pdf" hidden>
+      <div id="uplist"></div>
+      <button type="button" class="btn" id="upgo">Jetzt hochladen</button>
+      <div id="upmsg" role="status"></div>
+      <small>Deine Dateien sieht nur die Firmenleitung. Du bleibst auf dieser Seite. Nach „✓ Hochgeladen“ auf „Erledigt“ drücken.</small>
+    </div>
   <button class="done" data-id="s3">Erledigt</button></div></li>
   <li class="step"><span class="num">5</span><div>
     <h3>Abschluss melden</h3>
@@ -205,6 +224,45 @@ for(const a of document.querySelectorAll(".step a.btn, details a"))a.addEventLis
 for(const b of btns)b.addEventListener("click",()=>{if(box(b).classList.contains("lock")){jump();return}const i=order.indexOf(b);if(st[b.dataset.id]){for(const y of order.slice(i))st[y.dataset.id]=false}else st[b.dataset.id]=true;upd()});
 for(const d of document.querySelectorAll("details"))d.addEventListener("toggle",()=>{if(d.open&&d.classList.contains("lock")){d.open=false;jump()}});
 upd();
+}
+</script>
+<script>
+{
+/* Upload direkt auf der Seite (Google Drive). Leer = bisheriger Microsoft-Link bleibt. */
+const UPLOAD_URL="";
+const LADEN="Café WB";
+if(UPLOAD_URL){
+  const $=i=>document.getElementById(i);
+  $("ul").style.display="none";$("ulsmall").style.display="none";$("upw").hidden=false;
+  const step=$("upw").closest(".step");
+  let files=[];
+  const lockedJump=e=>{if(step&&step.classList.contains("lock")){e.preventDefault();step.querySelector(".done").click();return true}return false};
+  document.querySelector('label[for="upfiles"]').addEventListener("click",e=>{lockedJump(e)});
+  $("upfiles").addEventListener("change",()=>{files=[...$("upfiles").files];$("uplist").innerHTML=files.map(f=>"• "+f.name.replace(/[<>&]/g,"")).join("<br>");$("upmsg").textContent="";$("upmsg").className=""});
+  function b64(blob){return new Promise((r,j)=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(",")[1]);fr.onerror=j;fr.readAsDataURL(blob)})}
+  async function shrink(f){
+    if(!/^image\//.test(f.type)||f.size<1.5e6)return f;
+    try{const bm=await createImageBitmap(f);const s=Math.min(1,2200/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
+      const bl=await new Promise(r=>c.toBlob(r,"image/jpeg",.82));return bl?new File([bl],f.name.replace(/\.\w+$/,"")+".jpg",{type:"image/jpeg"}):f}catch(e){return f}
+  }
+  $("upgo").addEventListener("click",async e=>{
+    if(lockedJump(e))return;
+    const m=$("upmsg");m.className="";
+    const name=$("upname").value.trim();
+    if(name.length<3){m.className="err";m.textContent="Bitte zuerst deinen Vor- und Nachnamen eingeben.";$("upname").focus();return}
+    if(!files.length){m.className="err";m.textContent="Bitte zuerst Fotos oder Dateien auswählen.";return}
+    $("upgo").disabled=true;let ok=0;
+    for(let i=0;i<files.length;i++){
+      m.textContent="Wird hochgeladen … "+(i+1)+" von "+files.length;
+      try{const f=await shrink(files[i]);
+        const r=await fetch(UPLOAD_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({laden:LADEN,name,files:[{name:f.name,type:f.type,data:await b64(f)}]})});
+        const j=await r.json();if(j.ok)ok++;else throw new Error(j.error||"Fehler")}
+      catch(err){m.className="err";m.textContent="Fehler bei „"+files[i].name+"“. Bitte nochmal auf „Jetzt hochladen“ drücken. ("+ok+" von "+files.length+" geschafft)";files=files.slice(i);$("uplist").innerHTML=files.map(f=>"• "+f.name.replace(/[<>&]/g,"")).join("<br>");$("upgo").disabled=false;return}
+    }
+    m.className="ok";m.textContent="✓ Hochgeladen ("+ok+" "+(ok===1?"Datei":"Dateien")+"). Jetzt unten auf „Erledigt“ drücken.";
+    files=[];$("upfiles").value="";$("uplist").innerHTML="";$("upgo").disabled=false;
+  });
+}
 }
 </script>
 </body>
