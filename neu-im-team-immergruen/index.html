@@ -44,7 +44,7 @@ details li{margin:4px 0}
 footer{color:var(--mut);font-size:13px;margin-top:36px}
 .done{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin-top:12px;border-radius:12px;border:2px solid var(--acc);background:var(--bg);color:var(--acc);font:600 17px "Instrument Sans",sans-serif;cursor:pointer}
 .done[aria-pressed=true]{background:var(--acc);color:#fff}
-.step.lock{opacity:.45}.step.lock .btn,.step.lock .done{pointer-events:none}
+.step.lock{opacity:.45}
 .step.ok .num{background:var(--ink)}
 .prog{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1.5px solid var(--line)}
 .prog b{font:800 22px "Sofia Sans Condensed",sans-serif}
@@ -58,7 +58,9 @@ details .done{margin:0 0 16px}
 .wichtig{margin-top:10px;padding:12px 14px;border-radius:12px;background:#fff;border:3px solid var(--yel);font-size:15px}
 .wichtig b{color:#b00020}
 .mail{margin-top:10px;padding:12px 14px;border-radius:12px;background:#fff;border-left:6px solid var(--acc);font-size:15px}
-details.lock{opacity:.45}details.lock summary{pointer-events:none}
+details.lock{opacity:.45}
+.pulse{animation:pl 1.4s ease 2}@keyframes pl{50%{box-shadow:0 0 0 6px var(--yel)}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:14px 18px;border-radius:12px;font-weight:600;z-index:20;max-width:90vw;text-align:center;display:none}#toast.on{display:block}
 .lockhint{display:none;color:var(--mut);font-size:14px;margin-top:6px}
 .lock .lockhint{display:block}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
@@ -75,7 +77,7 @@ details.lock{opacity:.45}details.lock summary{pointer-events:none}
 <ol class="steps">
   <li class="step"><span class="num">1</span><div>
     <h3>Unterlagen herunterladen</h3>
-    <p>Hier findest du den <b>Personalfragebogen</b> , die E-Lohn-Einverständniserklärung und, sobald hinterlegt, deinen Arbeitsvertrag (nimm den, den wir dir sagen).</p>
+    <p>Hier findest du den <b>Personalfragebogen</b>, die E-Lohn-Einverständniserklärung und, sobald hinterlegt, deinen Arbeitsvertrag (nimm den, den wir dir sagen).</p>
     <div class="wichtig"><b>Ganz wichtig: der Personalfragebogen.</b> Fülle ihn vollständig und gut lesbar aus. Ohne vollständigen Personalfragebogen können wir dich nicht anlegen.</div>
     <a class="btn" id="dl" data-link="download">Unterlagen herunterladen</a>
   <button class="done" data-id="s1">Erledigt</button></div></li>
@@ -163,6 +165,8 @@ details.lock{opacity:.45}details.lock summary{pointer-events:none}
 {
 /* Links hier eintragen. Leer = Knopf ist grau („folgt“). */
 const LINKS={download:"https://drive.google.com/drive/folders/1QkkeSK_CH8ryGPHTTDnNXRIQ_P4sn2VD",abschluss:"",upload:""};
+if(!/^https:\/\//.test(LINKS.abschluss)){const z=document.querySelector('[data-id="s9"]');if(z){const ol=z.closest("ol"),h=ol.previousElementSibling;ol.remove();if(h&&h.tagName==="H2")h.remove()}}
+for(const a of document.querySelectorAll('a[data-link="upload"]'))if(!/^https:\/\//.test(LINKS.upload)){const d=document.createElement("div");d.className="mail";d.innerHTML="📎 <b>So gibst du die Unterlagen ab:</b> Bring sie ausgefüllt und unterschrieben zu deiner Schichtleitung (Papier oder Fotos). Danach auf „Erledigt“ drücken.";a.replaceWith(d)}
 for(const a of document.querySelectorAll("a[data-link]")){
   const u=LINKS[a.dataset.link];
   if(/^https:\/\//.test(u)){a.href=u;a.target="_blank";a.rel="noopener"}
@@ -185,7 +189,6 @@ function upd(){
     const x=box(b);const locked=!prevOk;
     x.classList.toggle("lock",locked);if(x.classList.contains("step"))x.classList.toggle("ok",on);
     if(locked&&x.tagName==="DETAILS")x.open=false;
-    b.disabled=locked;
     prevOk=prevOk&&on;
   }
   const p=Math.round(n/btns.length*100);
@@ -197,8 +200,11 @@ function upd(){
   document.getElementById("fintxt").textContent=p===100?"Alles erledigt! Zeig diese Seite deiner Schichtleitung am ersten Tag.":"Noch nicht fertig: Arbeite von oben nach unten: Der nächste Punkt wird erst frei, wenn du beim vorherigen auf „Erledigt“ bzw. „Fertig gelesen“ drückst.";
   try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
 }
-for(const b of btns)b.addEventListener("click",()=>{if(box(b).classList.contains("lock"))return;const i=order.indexOf(b),nx=order[i+1];if(st[b.dataset.id]&&nx&&st[nx.dataset.id])return;st[b.dataset.id]=!st[b.dataset.id];upd()});
-for(const d of document.querySelectorAll("details"))d.addEventListener("toggle",()=>{if(d.open&&d.classList.contains("lock"))d.open=false});
+const toast=document.createElement("div");toast.id="toast";document.body.appendChild(toast);let tt;
+function jump(){const nb=order.find(x=>!st[x.dataset.id]);if(!nb)return;const x=box(nb);if(x.tagName==="DETAILS")x.open=true;x.scrollIntoView({behavior:"smooth",block:"center"});x.classList.remove("pulse");void x.offsetWidth;x.classList.add("pulse");toast.textContent="Erst diesen Punkt erledigen 👇 Dann geht es weiter.";toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),3000)}
+for(const a of document.querySelectorAll(".step a.btn, details a"))a.addEventListener("click",e=>{const x=a.closest(".step")||a.closest("details");if(x&&x.classList.contains("lock")){e.preventDefault();jump()}});
+for(const b of btns)b.addEventListener("click",()=>{if(box(b).classList.contains("lock")){jump();return}const i=order.indexOf(b),nx=order[i+1];if(st[b.dataset.id]&&nx&&st[nx.dataset.id])return;st[b.dataset.id]=!st[b.dataset.id];upd()});
+for(const d of document.querySelectorAll("details"))d.addEventListener("toggle",()=>{if(d.open&&d.classList.contains("lock")){d.open=false;jump()}});
 upd();
 }
 </script>
