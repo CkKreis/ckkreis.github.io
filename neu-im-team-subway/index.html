@@ -93,7 +93,31 @@ details.lock{opacity:.45}
   <button class="done" data-id="s1">Erledigt</button></div></li>
   <li class="step"><span class="num">2</span><div>
     <h3>Ausfüllen und unterschreiben</h3>
-    <p>Personalfragebogen vollständig ausfüllen (jedes Feld). Arbeitsvertrag und E-Lohn-Einverständnis unterschreiben. Dann jede Seite gut lesbar fotografieren oder scannen. <b>Die Dokumente hochladen kannst du am Ende der Seite.</b></p>
+    <p>Personalfragebogen vollständig ausfüllen (jedes Feld). Arbeitsvertrag und E-Lohn-Einverständnis unterschreiben. Dann jede Seite gut lesbar fotografieren oder scannen und direkt hier hochladen.</p>
+    <h3 style="margin-top:18px">Alles hochladen</h3>
+    <p>Diese Unterlagen brauchen wir von dir:</p>
+    <ul>
+      <li>Arbeitsvertrag, unterschrieben</li>
+      <li><b>Personalfragebogen, vollständig ausgefüllt (Pflicht)</b></li>
+      <li>E-Lohn-Einverständnis, ausgefüllt und unterschrieben (damit du deine Lohnabrechnung online bekommst)</li>
+      <li>Gesundheitszeugnis bzw. Belehrung nach Infektionsschutzgesetz</li>
+      <li>Personalausweis oder Pass, Vorder- und Rückseite</li>
+      <li>Sozialversicherungsausweis</li>
+      <li>Falls nötig: Aufenthaltstitel bzw. Arbeitserlaubnis</li>
+      <li>Falls Schüler oder Student: Schul- bzw. Studienbescheinigung</li>
+    </ul>
+    <p class="note">Benenne jede Datei mit deinem Namen, z. B. „Max-Mustermann-Ausweis“.</p>
+    <a class="btn" id="ul" data-link="upload">Unterlagen hochladen</a>
+    <small id="ulsmall">Deine Dateien sieht nur die Firmenleitung. Nach dem Hochladen das Microsoft-Fenster schließen, du bist dann wieder hier. Dann auf „Erledigt“ drücken.</small>
+    <div id="upw" hidden>
+      <label class="upl">Dein Vor- und Nachname <span style="color:#b00020">* Pflichtfeld</span><input id="upname" required aria-required="true" autocomplete="name" placeholder="z. B. Max Mustermann"></label>
+      <label class="btn upsel" for="upfiles">📷 Fotos / Dateien auswählen</label>
+      <input type="file" id="upfiles" multiple accept="image/*,application/pdf" hidden>
+      <div id="uplist"></div>
+      <button type="button" class="btn" id="upgo">Jetzt hochladen</button>
+      <div id="upmsg" role="status"></div>
+      <small>Deine Dateien sieht nur die Firmenleitung. Du bleibst auf dieser Seite. Nach „✓ Hochgeladen“ auf „Erledigt“ drücken.</small>
+    </div>
   <button class="done" data-id="s2">Erledigt</button></div></li>
   <li class="step"><span class="num">3</span><div>
     <h3>Shiftbase</h3>
@@ -155,32 +179,6 @@ details.lock{opacity:.45}
     <p>Alles erledigt? Dann melde dich hier kurz mit Name und Laden. Es öffnet sich eine fertige E-Mail, trag nur deinen Namen ein und tippe auf Senden. So wissen wir, dass du startklar bist.</p>
     <a class="btn" data-link="abschluss">Abschluss melden</a>
   <button class="done" data-id="s9">Erledigt</button></div></li>
-  <li class="step"><span class="num">6</span><div>
-    <h3>Alles hochladen</h3>
-    <p>Diese Unterlagen brauchen wir von dir:</p>
-    <ul>
-      <li>Arbeitsvertrag, unterschrieben</li>
-      <li><b>Personalfragebogen, vollständig ausgefüllt (Pflicht)</b></li>
-      <li>E-Lohn-Einverständnis, ausgefüllt und unterschrieben (damit du deine Lohnabrechnung online bekommst)</li>
-      <li>Gesundheitszeugnis bzw. Belehrung nach Infektionsschutzgesetz</li>
-      <li>Personalausweis oder Pass, Vorder- und Rückseite</li>
-      <li>Sozialversicherungsausweis</li>
-      <li>Falls nötig: Aufenthaltstitel bzw. Arbeitserlaubnis</li>
-      <li>Falls Schüler oder Student: Schul- bzw. Studienbescheinigung</li>
-    </ul>
-    <p class="note">Benenne jede Datei mit deinem Namen, z. B. „Max-Mustermann-Ausweis“.</p>
-    <a class="btn" id="ul" data-link="upload">Unterlagen hochladen</a>
-    <small id="ulsmall">Deine Dateien sieht nur die Firmenleitung. Nach dem Hochladen das Microsoft-Fenster schließen, du bist dann wieder hier. Dann auf „Erledigt“ drücken.</small>
-    <div id="upw" hidden>
-      <label class="upl">Dein Vor- und Nachname<input id="upname" autocomplete="name" placeholder="z. B. Max Mustermann"></label>
-      <label class="btn upsel" for="upfiles">📷 Fotos / Dateien auswählen</label>
-      <input type="file" id="upfiles" multiple accept="image/*,application/pdf" hidden>
-      <div id="uplist"></div>
-      <button type="button" class="btn" id="upgo">Jetzt hochladen</button>
-      <div id="upmsg" role="status"></div>
-      <small>Deine Dateien sieht nur die Firmenleitung. Du bleibst auf dieser Seite. Nach „✓ Hochgeladen“ auf „Erledigt“ drücken.</small>
-    </div>
-  <button class="done" data-id="s3">Erledigt</button></div></li>
 </ol>
 <div id="fin"><div class="big" id="finpct">0 %</div><p id="fintxt">Arbeite von oben nach unten: Der nächste Punkt wird erst frei, wenn du beim vorherigen auf „Erledigt“ bzw. „Fertig gelesen“ drückst.</p></div>
 <footer>Fragen? Sprich deine Schichtleitung an.</footer>
