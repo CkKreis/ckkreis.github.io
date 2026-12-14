@@ -100,7 +100,7 @@ details.lock{opacity:.45}
     </ul>
     <p class="note">Benenne jede Datei mit deinem Namen, z. B. „Max-Mustermann-Ausweis“.</p>
     <a class="btn" id="ul" data-link="upload">Unterlagen hochladen</a>
-    <small>Deine Dateien sieht nur die Firmenleitung.</small>
+    <small>Deine Dateien sieht nur die Firmenleitung. Der Punkt wird beim Antippen automatisch abgehakt. Nach dem Hochladen das Microsoft-Fenster einfach schließen, du bist dann wieder hier.</small>
   <button class="done" data-id="s3">Erledigt</button></div></li>
   <li class="step"><span class="num">4</span><div>
     <h3>Shiftbase</h3>
@@ -209,6 +209,7 @@ function upd(){
 const toast=document.createElement("div");toast.id="toast";document.body.appendChild(toast);let tt;
 function jump(){const nb=order.find(x=>!st[x.dataset.id]);if(!nb)return;const x=box(nb);if(x.tagName==="DETAILS")x.open=true;x.scrollIntoView({behavior:"smooth",block:"center"});x.classList.remove("pulse");void x.offsetWidth;x.classList.add("pulse");toast.textContent="Erst diesen Punkt erledigen 👇 Dann geht es weiter.";toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),3000)}
 for(const a of document.querySelectorAll(".step a.btn, details a"))a.addEventListener("click",e=>{const x=a.closest(".step")||a.closest("details");if(x&&x.classList.contains("lock")){e.preventDefault();jump()}});
+{const ul=document.getElementById("ul");if(ul)ul.addEventListener("click",()=>{const x=box(ul);if(x&&!x.classList.contains("lock")&&ul.href){const b=x.querySelector(".done");if(b&&!st[b.dataset.id]){st[b.dataset.id]=true;upd()}}})}
 for(const b of btns)b.addEventListener("click",()=>{if(box(b).classList.contains("lock")){jump();return}const i=order.indexOf(b),nx=order[i+1];if(st[b.dataset.id]&&nx&&st[nx.dataset.id])return;st[b.dataset.id]=!st[b.dataset.id];upd()});
 for(const d of document.querySelectorAll("details"))d.addEventListener("toggle",()=>{if(d.open&&d.classList.contains("lock")){d.open=false;jump()}});
 upd();
