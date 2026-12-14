@@ -162,7 +162,7 @@ details.lock{opacity:.45}
 <ol class="steps">
   <li class="step"><span class="num">6</span><div>
     <h3>Abschluss melden</h3>
-    <p>Alles erledigt? Dann melde dich hier kurz mit Name und Laden. So wissen wir, dass du startklar bist.</p>
+    <p>Alles erledigt? Dann melde dich hier kurz mit Name und Laden. Es öffnet sich eine fertige E-Mail, trag nur deinen Namen ein und tippe auf Senden. So wissen wir, dass du startklar bist.</p>
     <a class="btn" data-link="abschluss">Abschluss melden</a>
   <button class="done" data-id="s9">Erledigt</button></div></li>
 </ol>
@@ -172,10 +172,11 @@ details.lock{opacity:.45}
 <script>
 {
 /* Links hier eintragen. Leer = Knopf ist grau („folgt“). */
-const LINKS={download:"https://drive.google.com/drive/folders/13bmqbHDmUdwWDAQrWNEaWp1qUof-Dx5a",abschluss:"",upload:"https://ckkreis1-my.sharepoint.com/:f:/g/personal/info_ckkreis_de/IgC3bURRrzfMR519RpXV2jq3Aa6im8aYeJAqQAX9jqo13TQ"};
+const LINKS={download:"https://drive.google.com/drive/folders/13bmqbHDmUdwWDAQrWNEaWp1qUof-Dx5a",abschluss:"mailto:info@ckkreis.de?subject=Neu%20im%20Team%20%E2%80%93%20Abschluss%20%E2%80%93%20Subway&body=Hallo%2C%0A%0Aich%20habe%20alle%20Punkte%20auf%20der%20Neu-im-Team-Seite%20erledigt%20und%20bin%20startklar.%0A%0AVorname%20und%20Nachname%3A%20%0ALaden%3A%20Subway%20Bochum%20oder%20Subway%20Dortmund%20%28bitte%20angeben%29%0AErster%20Arbeitstag%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe",upload:"https://ckkreis1-my.sharepoint.com/:f:/g/personal/info_ckkreis_de/IgC3bURRrzfMR519RpXV2jq3Aa6im8aYeJAqQAX9jqo13TQ"};
 for(const a of document.querySelectorAll("a[data-link]")){
   const u=LINKS[a.dataset.link];
-  if(/^https:\/\//.test(u)){a.href=u;a.target="_blank";a.rel="noopener"}
+  if(/^mailto:/.test(u)){a.href=u}
+  else if(/^https:\/\//.test(u)){a.href=u;a.target="_blank";a.rel="noopener"}
   else{a.classList.add("off");a.textContent+=" (folgt)";a.setAttribute("aria-disabled","true")}
 }
 
