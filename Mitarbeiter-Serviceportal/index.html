@@ -1,5 +1,130 @@
 <!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Mitarbeiter-Serviceportal</title>
-<meta http-equiv="refresh" content="0; url=https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=VINX1dxSlkyMgHXCJ4ZF8y3xNXwIlX5DrV3x_IOml9pUMUJRTjdVNEJUQzhNQlJOREI0NFVIOFA0Mi4u">
-<style>body{font-family:system-ui,sans-serif;background:#2f6b12;color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;margin:0}a{color:#fff;font-weight:700}</style></head>
-<body><p>Mitarbeiter-Serviceportal wird geöffnet …<br><br><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=VINX1dxSlkyMgHXCJ4ZF8y3xNXwIlX5DrV3x_IOml9pUMUJRTjdVNEJUQzhNQlJOREI0NFVIOFA0Mi4u">Hier tippen, falls es nicht automatisch weitergeht</a></p></body></html>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mut:#5f6662;--line:#e3e7e4;--card:#f3f6f4;--acc:#2f6b12}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif}
+h1,h2{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{background:var(--acc);color:#fff;padding:28px max(4vw,16px) 26px}
+header h1{font-size:clamp(36px,9vw,52px)}
+header p{margin:8px 0 0;max-width:56ch;color:#e4f0dc}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(4vw,16px) 60px}
+.card{background:var(--card);border-radius:16px;padding:18px;margin-top:18px}
+h2{font-size:clamp(26px,6vw,32px)}
+.card p{margin:6px 0 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin-top:14px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:600 17px "Instrument Sans",sans-serif;text-decoration:none;padding:0 18px;cursor:pointer}
+.btn.sec{background:#fff;color:var(--acc);border:2px solid var(--acc)}
+.btn:disabled{opacity:.6}
+label.f{display:block;margin-top:12px;font-weight:600;font-size:15px}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:6px;min-height:48px;border:1.5px solid #ccc;border-radius:10px;padding:0 12px;font-size:17px;font-family:inherit;background:#fff;color:inherit}
+label.f textarea{min-height:84px;padding:10px 12px;resize:vertical}
+.req{color:#b00020}
+#uplist{margin-top:8px;font-size:14px;line-height:1.5}
+#upmsg{margin-top:10px;font-weight:600;font-size:15px}
+#upmsg.ok{color:#1f7a1f}#upmsg.err{color:#b00020}
+small{color:var(--mut);font-size:14px;display:block;margin-top:10px}
+footer{color:var(--mut);font-size:13px;margin-top:30px}
+</style></head>
+<body>
+<header>
+  <h1>Mitarbeiter-Serviceportal</h1>
+  <p>Für alle Mitarbeiter von Subway Bochum, Subway Dortmund, immergrün und Café WB.</p>
+</header>
+<div class="wrap">
+
+<div class="card">
+  <h2>Anliegen melden</h2>
+  <p>Fragen, Wünsche oder Meldungen an die Personalverwaltung über das Formular.</p>
+  <a class="btn" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=VINX1dxSlkyMgHXCJ4ZF8y3xNXwIlX5DrV3x_IOml9pUMUJRTjdVNEJUQzhNQlJOREI0NFVIOFA0Mi4u" target="_blank" rel="noopener">Zum Formular</a>
+</div>
+
+<div class="card" id="upcard">
+  <h2>Dokument oder Bild hochladen</h2>
+  <p>Zum Beispiel Krankmeldung, Bescheinigung oder neue Unterlagen. Fotografiere das Dokument gut lesbar oder wähle eine PDF aus.</p>
+  <label class="f">Dein Vor- und Nachname <span class="req">*</span><input id="upname" autocomplete="name" placeholder="z. B. Max Mustermann"></label>
+  <label class="f">Dein Laden <span class="req">*</span><select id="upladen">
+    <option value="">Bitte wählen</option>
+    <option>Subway Bochum</option><option>Subway Dortmund</option><option>immergrün</option><option>Café WB</option>
+  </select></label>
+  <label class="f">Was lädst du hoch? <span class="req">*</span><select id="upart">
+    <option value="">Bitte wählen</option>
+    <option>Krankmeldung</option><option>Bescheinigung</option><option>Persönliche Unterlagen</option><option>Sonstiges</option>
+  </select></label>
+  <label class="f">Kurze Nachricht (freiwillig)<textarea id="upnote" maxlength="400" placeholder="z. B. krank vom 15. bis 17.12."></textarea></label>
+  <label class="btn sec" for="upfiles">📷 Fotos / Dateien auswählen</label>
+  <input type="file" id="upfiles" multiple accept="image/*,application/pdf" hidden>
+  <div id="uplist"></div>
+  <button type="button" class="btn" id="upgo">Jetzt hochladen</button>
+  <div id="upmsg" role="status"></div>
+  <small><span class="req">*</span> Pflichtfeld. Deine Dateien sieht nur die Personalverwaltung.</small>
+</div>
+
+<footer>Fragen? Sprich deine Schichtleitung an.</footer>
+</div>
+<script>
+{
+/* Upload an die Personalverwaltung (Google Drive, gleicher Upload-Empfang wie „Neu im Team“). */
+const UPLOAD_URL="https://script.google.com/macros/s/AKfycbw5Ablw0KsqJiyXlY-oREhm7syY6V3J6e9jYsAYy-fmmhzIPLbfCdrzGNv0KHGorHzb-Q/exec";
+const ORDNER={"Subway Bochum":"Subway","Subway Dortmund":"Subway","immergrün":"immergrün","Café WB":"Café WB"};
+const $=i=>document.getElementById(i);
+let files=[];
+const esc=s=>s.replace(/[<>&]/g,"");
+$("upfiles").addEventListener("change",()=>{files=[...$("upfiles").files];$("uplist").innerHTML=files.map(f=>"• "+esc(f.name)).join("<br>");$("upmsg").textContent="";$("upmsg").className=""});
+function b64(blob){return new Promise((r,j)=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(",")[1]);fr.onerror=j;fr.readAsDataURL(blob)})}
+async function shrink(f){
+  if(!/^image\//.test(f.type)||f.size<1.5e6)return f;
+  try{const bm=await createImageBitmap(f);const s=Math.min(1,2200/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
+    const bl=await new Promise(r=>c.toBlob(r,"image/jpeg",.82));return bl?new File([bl],f.name.replace(/\.\w+$/,"")+".jpg",{type:"image/jpeg"}):f}catch(e){return f}
+}
+function notePdf(lines){
+  const enc=s=>s.replace(/–/g,"\x96").replace(/[^\x20-\xff]/g,"?").replace(/([\\()])/g,"\\$1");
+  let y=780,c="BT\n";
+  for(const [t,b] of lines){c+=(b?"/F2 14 Tf ":"/F1 12 Tf ")+"1 0 0 1 56 "+y+" Tm ("+enc(t)+") Tj\n";y-=b?28:20}
+  c+="ET";
+  const o=["<< /Type /Catalog /Pages 2 0 R >>","<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+   "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>",
+   "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
+   "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>",
+   "<< /Length "+c.length+" >>\nstream\n"+c+"\nendstream"];
+  let s="%PDF-1.4\n",x=[];
+  o.forEach((b,i)=>{x.push(s.length);s+=(i+1)+" 0 obj\n"+b+"\nendobj\n"});
+  const xr=s.length;
+  s+="xref\n0 "+(o.length+1)+"\n0000000000 65535 f \n"+x.map(n=>String(n).padStart(10,"0")+" 00000 n \n").join("");
+  s+="trailer\n<< /Size "+(o.length+1)+" /Root 1 0 R >>\nstartxref\n"+xr+"\n%%EOF";
+  return btoa(s);
+}
+function wrap(t,n){const out=[];let l="";for(const w of t.split(/\s+/)){if((l+" "+w).trim().length>n){out.push(l);l=w}else l=(l+" "+w).trim()}if(l)out.push(l);return out}
+async function send(name,laden,f){
+  const r=await fetch(UPLOAD_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({laden:ORDNER[laden],name,files:[f]})});
+  const j=await r.json();if(!j.ok)throw new Error(j.error||"Fehler");
+}
+$("upgo").addEventListener("click",async()=>{
+  const m=$("upmsg");m.className="";
+  const name=$("upname").value.trim(),laden=$("upladen").value,art=$("upart").value,note=$("upnote").value.trim();
+  const fehlt=[];if(name.length<3)fehlt.push(["Vor- und Nachname","upname"]);if(!laden)fehlt.push(["Laden","upladen"]);if(!art)fehlt.push(["Was lädst du hoch?","upart"]);
+  if(fehlt.length){m.className="err";m.textContent="Bitte noch ausfüllen: "+fehlt.map(f=>f[0]).join(", ")+".";$(fehlt[0][1]).focus();return}
+  if(!files.length){m.className="err";m.textContent="Bitte zuerst Fotos oder Dateien auswählen.";return}
+  $("upgo").disabled=true;let ok=0;
+  const pre="Serviceportal – "+art+" – ";
+  try{
+    const jetzt=new Date().toLocaleString("de-DE",{dateStyle:"medium",timeStyle:"short"});
+    const lines=[["Mitarbeiter-Serviceportal – "+art,1],["Gesendet: "+jetzt],[""],["Vor- und Nachname: "+name],["Laden: "+laden],["Anzahl Dateien: "+files.length]];
+    if(note){lines.push([""],["Nachricht:"]);wrap(note,80).forEach(l=>lines.push([l]))}
+    m.textContent="Wird hochgeladen …";
+    await send(name,laden,{name:pre+"Info.pdf",type:"application/pdf",data:notePdf(lines)});
+  }catch(err){m.className="err";m.textContent="Hochladen hat nicht geklappt. Bitte nochmal auf „Jetzt hochladen“ drücken.";$("upgo").disabled=false;return}
+  for(let i=0;i<files.length;i++){
+    m.textContent="Wird hochgeladen … "+(i+1)+" von "+files.length;
+    try{const f=await shrink(files[i]);await send(name,laden,{name:pre+f.name,type:f.type,data:await b64(f)});ok++}
+    catch(err){m.className="err";m.textContent="Fehler bei „"+files[i].name+"“. Bitte nochmal auf „Jetzt hochladen“ drücken. ("+ok+" von "+files.length+" geschafft)";files=files.slice(i);$("uplist").innerHTML=files.map(f=>"• "+esc(f.name)).join("<br>");$("upgo").disabled=false;return}
+  }
+  m.className="ok";m.textContent="✓ Hochgeladen ("+ok+" "+(ok===1?"Datei":"Dateien")+"). Deine Unterlagen sind bei der Personalverwaltung angekommen. Du kannst diese Seite jetzt schließen.";
+  files=[];$("upfiles").value="";$("uplist").innerHTML="";$("upgo").disabled=false;
+});
+}
+</script>
+</body></html>
