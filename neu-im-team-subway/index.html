@@ -279,6 +279,7 @@ if(UPLOAD_URL){
         const j=await r.json();if(j.ok)ok++;else throw new Error(j.error||"Fehler")}
       catch(err){m.className="err";m.textContent="Fehler bei „"+files[i].name+"“. Bitte nochmal auf „Jetzt hochladen“ drücken. ("+ok+" von "+files.length+" geschafft)";files=files.slice(i);$("uplist").innerHTML=files.map(f=>"• "+f.name.replace(/[<>&]/g,"")).join("<br>");$("upgo").disabled=false;return}
     }
+    try{localStorage.setItem("neuimteam-subway-v1-upload","1")}catch(e){}
     m.className="ok";m.textContent="✓ Hochgeladen ("+ok+" "+(ok===1?"Datei":"Dateien")+"). Jetzt unten auf „Erledigt“ drücken.";
     files=[];$("upfiles").value="";$("uplist").innerHTML="";$("upgo").disabled=false;
   });
@@ -334,6 +335,24 @@ $("abgo").addEventListener("click",async e=>{
   }catch(err){m.className="err";m.textContent="Senden hat nicht geklappt. Bitte nochmal auf „Abschluss senden“ drücken. Klappt es weiter nicht, unten per E-Mail melden."}
   $("abgo").disabled=false;
 });
+}
+</script>
+<script>
+{
+/* Erledigt erst nach erfolgreichem Hochladen (s2) bzw. erfolgreichem Abschluss senden (s9). */
+const K="neuimteam-subway-v1";
+const G={s2:[K+"-upload","Erst deine Unterlagen hochladen. Wenn „✓ Hochgeladen“ erscheint, kannst du auf „Erledigt“ drücken."],
+         s9:[K+"-abschluss","Erst oben auf „Abschluss senden“ drücken. Wenn „✓ angekommen“ erscheint, kannst du auf „Erledigt“ drücken."]};
+document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest(".done");if(!b||!G[b.dataset.id])return;
+  if(b.getAttribute("aria-pressed")==="true")return;
+  const x=b.closest(".step");if(x&&x.classList.contains("lock"))return;
+  let ok=false;try{ok=!!localStorage.getItem(G[b.dataset.id][0])}catch(_){}
+  if(ok)return;
+  e.stopImmediatePropagation();e.preventDefault();
+  const t=document.getElementById("toast");if(t){t.textContent=G[b.dataset.id][1];t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),4000)}
+  x.scrollIntoView({behavior:"smooth",block:"center"});
+},true);
 }
 </script>
 </body>
