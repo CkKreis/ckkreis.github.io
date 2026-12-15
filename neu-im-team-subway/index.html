@@ -64,6 +64,12 @@ details.lock{opacity:.45}
 .lockhint{display:none;color:var(--mut);font-size:14px;margin-top:6px}
 .lock .lockhint{display:block}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+#abw .upl{display:block;margin-top:12px;font-weight:600;font-size:15px}
+#abw input,#abw select{display:block;width:100%;box-sizing:border-box;margin-top:6px;min-height:48px;border:1.5px solid #ccc;border-radius:10px;padding:0 12px;font-size:17px;font-family:inherit;background:#fff;color:inherit}
+#abgo{margin-top:16px}
+#abmsg{margin-top:10px;font-weight:600;font-size:15px}
+#abmsg.ok{color:#1f7a1f}#abmsg.err{color:#b00020}
+#abmail{display:inline-block;margin-top:10px;font-size:14px;color:var(--mut)}
 </style>
 <style>
 #upw .upl{display:block;margin-top:12px;font-weight:600;font-size:15px}
@@ -178,8 +184,17 @@ details.lock{opacity:.45}
 <ol class="steps">
   <li class="step"><span class="num">5</span><div>
     <h3>Abschluss melden</h3>
-    <p>Alles erledigt? Dann melde dich hier kurz. Es öffnet sich eine fertige E-Mail. Trag deinen Vor- und Nachnamen, deinen Laden, deine E-Mail-Adresse, dein Geburtsdatum und deine Telefonnummer ein und tippe auf Senden. Danach hier auf „Erledigt“ drücken. So wissen wir, dass du startklar bist.</p>
-    <a class="btn" data-link="abschluss">Abschluss melden</a>
+    <p>Alles erledigt? Dann melde dich hier kurz. Trag deine Daten ein und drück auf „Abschluss senden“. Du siehst sofort, ob deine Meldung bei der Personalverwaltung angekommen ist.</p>
+    <div id="abw">
+      <label class="upl">Vor- und Nachname<input id="abname" autocomplete="name" placeholder="z. B. Max Mustermann"></label>
+      <label class="upl">Laden<select id="abladen"><option value="">Bitte wählen</option><option>Subway Bochum</option><option>Subway Dortmund</option></select></label>
+      <label class="upl">E-Mail<input id="abmail2" type="email" autocomplete="email" placeholder="name@beispiel.de"></label>
+      <label class="upl">Geburtsdatum<input id="abgeb" type="date" autocomplete="bday"></label>
+      <label class="upl">Telefonnummer<input id="abtel" type="tel" autocomplete="tel" placeholder="z. B. 0176 12345678"></label>
+      <button type="button" class="btn" id="abgo">Abschluss senden</button>
+      <div id="abmsg" role="status"></div>
+      <a id="abmail" data-link="abschluss">Klappt nicht? Dann hier per E-Mail an die Personalverwaltung melden.</a>
+    </div>
   <button class="done" data-id="s9">Erledigt</button></div></li>
 </ol>
 <div id="fin"><div class="big" id="finpct">0 %</div><p id="fintxt">Arbeite von oben nach unten: Der nächste Punkt wird erst frei, wenn du beim vorherigen auf „Erledigt“ bzw. „Fertig gelesen“ drückst.</p></div>
@@ -220,7 +235,7 @@ function upd(){
   document.getElementById("bar").style.width=p+"%";
   document.getElementById("finpct").textContent=p+" %";
   const fin=document.getElementById("fin");fin.classList.toggle("all",p===100);
-  document.getElementById("fintxt").textContent=p===100?"🎉 Fertig! Deine Abschluss-Mail an info@ckkreis.de ist unterwegs, wir melden uns bei dir. Mail doch nicht gesendet? Dann oben nochmal auf „Abschluss melden“ tippen. Zeig diese Seite deiner Schichtleitung am ersten Tag.":"Noch nicht fertig: Arbeite von oben nach unten: Der nächste Punkt wird erst frei, wenn du beim vorherigen auf „Erledigt“ bzw. „Fertig gelesen“ drückst.";
+  document.getElementById("fintxt").textContent=p===100?"🎉 Fertig! Deine Abschluss-Meldung ist bei der Personalverwaltung angekommen, wir melden uns bei dir. Zeig diese Seite deiner Schichtleitung am ersten Tag.":"Noch nicht fertig: Arbeite von oben nach unten: Der nächste Punkt wird erst frei, wenn du beim vorherigen auf „Erledigt“ bzw. „Fertig gelesen“ drückst.";
   try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
 }
 const toast=document.createElement("div");toast.id="toast";document.body.appendChild(toast);let tt;
@@ -268,6 +283,57 @@ if(UPLOAD_URL){
     files=[];$("upfiles").value="";$("uplist").innerHTML="";$("upgo").disabled=false;
   });
 }
+}
+</script>
+<script>
+{
+/* Abschluss direkt auf der Seite senden: legt „Abschluss-Meldung.pdf“ im Upload-Ordner des Mitarbeiters ab (gleicher Upload-Empfang). */
+const URL_AB="https://script.google.com/macros/s/AKfycbw5Ablw0KsqJiyXlY-oREhm7syY6V3J6e9jYsAYy-fmmhzIPLbfCdrzGNv0KHGorHzb-Q/exec";
+const LADEN_AB="Subway";
+const $=i=>document.getElementById(i);
+const step=$("abw").closest(".step");
+const KEY_AB="neuimteam-subway-v1"+"-abschluss";
+function locked(e){if(step.classList.contains("lock")){e.preventDefault();step.querySelector(".done").click();return true}return false}
+$("abmail").addEventListener("click",e=>{locked(e)});
+try{const v=JSON.parse(localStorage.getItem(KEY_AB)||"null");if(v){$("abmsg").className="ok";$("abmsg").textContent="✓ Deine Abschluss-Meldung ist bei der Personalverwaltung angekommen ("+v+")."}}catch(e){}
+$("abname").addEventListener("focus",()=>{const u=$("upname");if(!$("abname").value&&u&&u.value)$("abname").value=u.value});
+function pdf(lines){
+  const enc=s=>s.replace(/–/g,"\x96").replace(/[^\x20-\xff]/g,"?").replace(/([\\()])/g,"\\$1");
+  let y=780,c="BT /F1 12 Tf\n";
+  for(const [t,b] of lines){c+=(b?"/F2 14 Tf ":"/F1 12 Tf ")+"1 0 0 1 56 "+y+" Tm ("+enc(t)+") Tj\n";y-=b?28:20}
+  c+="ET";
+  const o=["<< /Type /Catalog /Pages 2 0 R >>","<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+   "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>",
+   "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
+   "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>",
+   "<< /Length "+c.length+" >>\nstream\n"+c+"\nendstream"];
+  let s="%PDF-1.4\n",x=[];
+  o.forEach((b,i)=>{x.push(s.length);s+=(i+1)+" 0 obj\n"+b+"\nendobj\n"});
+  const xr=s.length;
+  s+="xref\n0 "+(o.length+1)+"\n0000000000 65535 f \n"+x.map(n=>String(n).padStart(10,"0")+" 00000 n \n").join("");
+  s+="trailer\n<< /Size "+(o.length+1)+" /Root 1 0 R >>\nstartxref\n"+xr+"\n%%EOF";
+  return btoa(s);
+}
+$("abgo").addEventListener("click",async e=>{
+  if(locked(e))return;
+  const m=$("abmsg");m.className="";
+  const name=$("abname").value.trim();
+  if(name.length<3){m.className="err";m.textContent="Bitte deinen Vor- und Nachnamen eingeben.";$("abname").focus();return}
+  const filiale=$("abladen").value.trim();
+  const jetzt=new Date().toLocaleString("de-DE",{dateStyle:"medium",timeStyle:"short"});
+  let geb=$("abgeb").value;if(/^\d{4}-\d{2}-\d{2}$/.test(geb))geb=geb.split("-").reverse().join(".");
+  const lines=[["Neu im Team – Abschluss-Meldung",1],["Gesendet: "+jetzt],[""],
+    ["Vor- und Nachname: "+name],["Laden: "+filiale],["E-Mail: "+$("abmail2").value.trim()],["Geburtsdatum: "+geb],["Telefonnummer: "+$("abtel").value.trim()],[""],
+    ["Ich habe alle Punkte auf der Neu-im-Team-Seite erledigt und bin startklar."]];
+  $("abgo").disabled=true;m.textContent="Wird gesendet …";
+  try{
+    const r=await fetch(URL_AB,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({laden:LADEN_AB,name,files:[{name:"Abschluss-Meldung.pdf",type:"application/pdf",data:pdf(lines)}]})});
+    const j=await r.json();if(!j.ok)throw new Error(j.error||"Fehler");
+    m.className="ok";m.textContent="✓ Deine Abschluss-Meldung ist bei der Personalverwaltung angekommen ("+jetzt+"). Jetzt unten auf „Erledigt“ drücken.";
+    try{localStorage.setItem(KEY_AB,JSON.stringify(jetzt))}catch(e){}
+  }catch(err){m.className="err";m.textContent="Senden hat nicht geklappt. Bitte nochmal auf „Abschluss senden“ drücken. Klappt es weiter nicht, unten per E-Mail melden."}
+  $("abgo").disabled=false;
+});
 }
 </script>
 </body>
