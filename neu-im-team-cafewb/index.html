@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Neu im Team – Café WB</title>
-<meta name="claude:search" content="Eine Startseite für neu eingestellte Mitarbeiter eines Cafés, die man per QR-Code öffnet. Sie führt in vier Schritten durch Unterlagen herunterladen, ausfüllen, hochladen und Schichtplan-App, mit großen Knöpfen und Fortschrittsanzeige, und erklärt danach Regeln für den ersten Tag, Arbeitszeit, Hygiene und Notfall.">
+<meta name="claude:search" content="Eine Startseite für neu eingestellte Mitarbeiter eines Cafés, die man per QR-Code öffnet. Sie führt in vier Schritten durch Unterlagen herunterladen, ausfüllen und hochladen, Schichtplan-App und Abschluss melden, mit großen Knöpfen und Fortschrittsanzeige, und erklärt danach Regeln für den ersten Tag, Arbeitszeit, Hygiene und Notfall.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -80,7 +80,7 @@ details.lock{opacity:.45}
 <header>
   <img src="cafewb-logo-quer.png" alt="Café WB">
   <h1>Willkommen im Team!</h1>
-  <p>Du wirst eingestellt. Erledige die Schritte 1 bis 5 vor deinem ersten Arbeitstag.</p>
+  <p>Du wirst eingestellt. Arbeite alle Punkte von oben nach unten ab, bevor du deine erste Schicht hast.</p>
 </header>
 <div class="wrap">
 <div class="prog" aria-live="polite"><b id="pct">0 % erledigt</b> <small id="cnt"></small><div class="bar"><i id="bar"></i></div></div>
@@ -93,7 +93,31 @@ details.lock{opacity:.45}
   <button class="done" data-id="s1">Erledigt</button></div></li>
   <li class="step"><span class="num">2</span><div>
     <h3>Ausfüllen und unterschreiben</h3>
-    <p>Personalfragebogen vollständig ausfüllen (jedes Feld). Arbeitsvertrag und E-Lohn-Einverständnis unterschreiben. Dann jede Seite gut lesbar fotografieren oder scannen.</p>
+    <p>Personalfragebogen vollständig ausfüllen (jedes Feld). Arbeitsvertrag und E-Lohn-Einverständnis unterschreiben. Dann jede Seite gut lesbar fotografieren oder scannen und direkt hier hochladen.</p>
+    <h3 style="margin-top:18px">Alles hochladen</h3>
+    <p>Diese Unterlagen brauchen wir von dir:</p>
+    <ul>
+      <li>Arbeitsvertrag, unterschrieben</li>
+      <li><b>Personalfragebogen, vollständig ausgefüllt (Pflicht)</b></li>
+      <li>E-Lohn-Einverständnis, ausgefüllt und unterschrieben (damit du deine Lohnabrechnung online bekommst)</li>
+      <li>Gesundheitszeugnis bzw. Belehrung nach Infektionsschutzgesetz</li>
+      <li>Personalausweis oder Pass, Vorder- und Rückseite</li>
+      <li>Sozialversicherungsausweis</li>
+      <li>Falls nötig: Aufenthaltstitel bzw. Arbeitserlaubnis</li>
+      <li>Falls Schüler oder Student: Schul- bzw. Studienbescheinigung</li>
+    </ul>
+    <p class="note">Benenne jede Datei mit deinem Namen, z. B. „Max-Mustermann-Ausweis“.</p>
+    <a class="btn" id="ul" data-link="upload">Unterlagen hochladen</a>
+    <small id="ulsmall">Deine Dateien sieht nur die Firmenleitung. Nach dem Hochladen das Microsoft-Fenster schließen, du bist dann wieder hier. Dann auf „Erledigt“ drücken.</small>
+    <div id="upw" hidden>
+      <label class="upl">Dein Vor- und Nachname <span style="color:#b00020">* Pflichtfeld</span><input id="upname" required aria-required="true" autocomplete="name" placeholder="z. B. Max Mustermann"></label>
+      <label class="btn upsel" for="upfiles">📷 Fotos / Dateien auswählen</label>
+      <input type="file" id="upfiles" multiple accept="image/*,application/pdf" hidden>
+      <div id="uplist"></div>
+      <button type="button" class="btn" id="upgo">Jetzt hochladen</button>
+      <div id="upmsg" role="status"></div>
+      <small>Deine Dateien sieht nur die Firmenleitung. Du bleibst auf dieser Seite. Nach „✓ Hochgeladen“ auf „Erledigt“ drücken.</small>
+    </div>
   <button class="done" data-id="s2">Erledigt</button></div></li>
   <li class="step"><span class="num">3</span><div>
     <h3>Shiftbase</h3>
@@ -146,32 +170,6 @@ details.lock{opacity:.45}
 <h2>Zum Schluss</h2>
 <ol class="steps">
   <li class="step"><span class="num">4</span><div>
-    <h3>Alles hochladen</h3>
-    <p>Diese Unterlagen brauchen wir von dir:</p>
-    <ul>
-      <li>Arbeitsvertrag, unterschrieben</li>
-      <li><b>Personalfragebogen, vollständig ausgefüllt (Pflicht)</b></li>
-      <li>E-Lohn-Einverständnis, ausgefüllt und unterschrieben (damit du deine Lohnabrechnung online bekommst)</li>
-      <li>Gesundheitszeugnis bzw. Belehrung nach Infektionsschutzgesetz</li>
-      <li>Personalausweis oder Pass, Vorder- und Rückseite</li>
-      <li>Sozialversicherungsausweis</li>
-      <li>Falls nötig: Aufenthaltstitel bzw. Arbeitserlaubnis</li>
-      <li>Falls Schüler oder Student: Schul- bzw. Studienbescheinigung</li>
-    </ul>
-    <p class="note">Benenne jede Datei mit deinem Namen, z. B. „Max-Mustermann-Ausweis“.</p>
-    <a class="btn" id="ul" data-link="upload">Unterlagen hochladen</a>
-    <small id="ulsmall">Deine Dateien sieht nur die Firmenleitung. Nach dem Hochladen das Microsoft-Fenster schließen, du bist dann wieder hier. Dann auf „Erledigt“ drücken.</small>
-    <div id="upw" hidden>
-      <label class="upl">Dein Vor- und Nachname<input id="upname" autocomplete="name" placeholder="z. B. Max Mustermann"></label>
-      <label class="btn upsel" for="upfiles">📷 Fotos / Dateien auswählen</label>
-      <input type="file" id="upfiles" multiple accept="image/*,application/pdf" hidden>
-      <div id="uplist"></div>
-      <button type="button" class="btn" id="upgo">Jetzt hochladen</button>
-      <div id="upmsg" role="status"></div>
-      <small>Deine Dateien sieht nur die Firmenleitung. Du bleibst auf dieser Seite. Nach „✓ Hochgeladen“ auf „Erledigt“ drücken.</small>
-    </div>
-  <button class="done" data-id="s3">Erledigt</button></div></li>
-  <li class="step"><span class="num">5</span><div>
     <h3>Abschluss melden</h3>
     <p>Alles erledigt? Dann melde dich hier kurz mit Name und Laden. Es öffnet sich eine fertige E-Mail, trag nur deinen Namen ein und tippe auf Senden. So wissen wir, dass du startklar bist.</p>
     <a class="btn" data-link="abschluss">Abschluss melden</a>
