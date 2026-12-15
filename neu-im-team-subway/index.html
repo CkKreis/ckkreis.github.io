@@ -185,13 +185,14 @@ details.lock{opacity:.45}
 <ol class="steps">
   <li class="step"><span class="num">5</span><div>
     <h3>Abschluss melden</h3>
-    <p>Alles erledigt? Dann melde dich hier kurz. Trag deine Daten ein und drück auf „Abschluss senden“. Du siehst sofort, ob deine Meldung bei der Personalverwaltung angekommen ist.</p>
+    <p>Alles erledigt? Dann melde dich hier kurz. Füll alle Felder aus und drück auf „Abschluss senden“. Du siehst sofort, ob deine Meldung bei der Personalverwaltung angekommen ist.</p>
     <div id="abw">
-      <label class="upl">Vor- und Nachname<input id="abname" autocomplete="name" placeholder="z. B. Max Mustermann"></label>
-      <label class="upl">Laden<select id="abladen"><option value="">Bitte wählen</option><option>Subway Bochum</option><option>Subway Dortmund</option></select></label>
-      <label class="upl">E-Mail<input id="abmail2" type="email" autocomplete="email" placeholder="name@beispiel.de"></label>
-      <label class="upl">Geburtsdatum<input id="abgeb" type="date" autocomplete="bday"></label>
-      <label class="upl">Telefonnummer<input id="abtel" type="tel" autocomplete="tel" placeholder="z. B. 0176 12345678"></label>
+      <label class="upl">Vor- und Nachname <span style="color:#b00020">*</span><input required aria-required="true" id="abname" autocomplete="name" placeholder="z. B. Max Mustermann"></label>
+      <label class="upl">Laden <span style="color:#b00020">*</span><select required aria-required="true" id="abladen"><option value="">Bitte wählen</option><option>Subway Bochum</option><option>Subway Dortmund</option></select></label>
+      <label class="upl">E-Mail <span style="color:#b00020">*</span><input required aria-required="true" id="abmail2" type="email" autocomplete="email" placeholder="name@beispiel.de"></label>
+      <label class="upl">Geburtsdatum <span style="color:#b00020">*</span><input required aria-required="true" id="abgeb" type="date" autocomplete="bday"></label>
+      <label class="upl">Telefonnummer <span style="color:#b00020">*</span><input required aria-required="true" id="abtel" type="tel" autocomplete="tel" placeholder="z. B. 0176 12345678"></label>
+      <small><span style="color:#b00020">*</span> Pflichtfeld: Bitte alle Felder ausfüllen.</small>
       <button type="button" class="btn" id="abgo">Abschluss senden</button>
       <div id="abmsg" role="status"></div>
       <a id="abmail" data-link="abschluss">Klappt nicht? Dann hier per E-Mail an die Personalverwaltung melden.</a>
@@ -322,6 +323,12 @@ $("abgo").addEventListener("click",async e=>{
   const name=$("abname").value.trim();
   if(name.length<3){m.className="err";m.textContent="Bitte deinen Vor- und Nachnamen eingeben.";$("abname").focus();return}
   const filiale=$("abladen").value.trim();
+  const fehlt=[];
+  if(!filiale)fehlt.push(["Laden","abladen"]);
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("abmail2").value.trim()))fehlt.push(["E-Mail","abmail2"]);
+  if(!$("abgeb").value)fehlt.push(["Geburtsdatum","abgeb"]);
+  if($("abtel").value.replace(/\D/g,"").length<6)fehlt.push(["Telefonnummer","abtel"]);
+  if(fehlt.length){m.className="err";m.textContent="Bitte noch ausfüllen: "+fehlt.map(f=>f[0]).join(", ")+".";$(fehlt[0][1]).focus();return}
   const jetzt=new Date().toLocaleString("de-DE",{dateStyle:"medium",timeStyle:"short"});
   let geb=$("abgeb").value;if(/^\d{4}-\d{2}-\d{2}$/.test(geb))geb=geb.split("-").reverse().join(".");
   const lines=[["Neu im Team – Abschluss-Meldung",1],["Gesendet: "+jetzt],[""],
