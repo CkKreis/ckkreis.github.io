@@ -171,7 +171,7 @@ details.lock{opacity:.45}
 <ol class="steps">
   <li class="step"><span class="num">4</span><div>
     <h3>Abschluss melden</h3>
-    <p>Alles erledigt? Dann melde dich hier kurz mit Name und Laden. Es öffnet sich eine fertige E-Mail, trag nur deinen Namen ein und tippe auf Senden. So wissen wir, dass du startklar bist.</p>
+    <p>Alles erledigt? Dann melde dich hier kurz mit Name und Laden. Es öffnet sich eine fertige E-Mail. Trag deinen Namen, deine E-Mail-Adresse, dein Geburtsdatum und deine Telefonnummer ein und tippe auf Senden. So wissen wir, dass du startklar bist.</p>
     <a class="btn" data-link="abschluss">Abschluss melden</a>
   <button class="done" data-id="s9">Erledigt</button></div></li>
 </ol>
@@ -181,7 +181,7 @@ details.lock{opacity:.45}
 <script>
 {
 /* Links hier eintragen. Leer = Knopf ist grau („folgt“). */
-const LINKS={download:"https://drive.google.com/drive/folders/1a97lYVlpJvr99W1FDc9rmBizA2_9N4KG",abschluss:"mailto:info@ckkreis.de?subject=Neu%20im%20Team%20%E2%80%93%20Abschluss%20%E2%80%93%20Caf%C3%A9%20WB&body=Hallo%2C%0A%0Aich%20habe%20alle%20Punkte%20auf%20der%20Neu-im-Team-Seite%20erledigt%20und%20bin%20startklar.%0A%0AVorname%20und%20Nachname%3A%20%0ALaden%3A%20Caf%C3%A9%20WB%20Bochum%0AErster%20Arbeitstag%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe",upload:"https://ckkreis1-my.sharepoint.com/:f:/g/personal/info_ckkreis_de/IgC3bURRrzfMR519RpXV2jq3Aa6im8aYeJAqQAX9jqo13TQ"};
+const LINKS={download:"https://drive.google.com/drive/folders/1a97lYVlpJvr99W1FDc9rmBizA2_9N4KG",abschluss:"mailto:info@ckkreis.de?subject=Neu%20im%20Team%20%E2%80%93%20Abschluss%20%E2%80%93%20Caf%C3%A9%20WB&body=Hallo%2C%0A%0Aich%20habe%20alle%20Punkte%20auf%20der%20Neu-im-Team-Seite%20erledigt%20und%20bin%20startklar.%0A%0AVorname%20und%20Nachname%3A%20%0ALaden%3A%20Caf%C3%A9%20WB%20Bochum%0AE-Mail%3A%20%0AGeburtsdatum%3A%20%0ATelefonnummer%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe",upload:"https://ckkreis1-my.sharepoint.com/:f:/g/personal/info_ckkreis_de/IgC3bURRrzfMR519RpXV2jq3Aa6im8aYeJAqQAX9jqo13TQ"};
 for(const a of document.querySelectorAll("a[data-link]")){
   const u=LINKS[a.dataset.link];
   if(/^mailto:/.test(u)){a.href=u}
