@@ -229,7 +229,7 @@ function upd(){
   document.getElementById("bar").style.width=p+"%";
   document.getElementById("finpct").textContent=p+" %";
   const fin=document.getElementById("fin");fin.classList.toggle("all",p===100);
-  document.getElementById("fintxt").textContent=p===100?"🎉 Fertig! Deine Abschluss-Meldung ist bei der Personalverwaltung angekommen, wir melden uns bei dir. Zeig diese Seite deiner Schichtleitung am ersten Tag.":"Noch nicht fertig: Arbeite von oben nach unten: Der nächste Punkt wird erst frei, wenn du beim vorherigen auf „Erledigt“ bzw. „Fertig gelesen“ drückst.";
+  document.getElementById("fintxt").textContent=p===100?"🎉 Fertig! Deine Abschluss-Meldung ist bei der Personalverwaltung angekommen, wir melden uns bei dir.":"Noch nicht fertig: Arbeite von oben nach unten: Der nächste Punkt wird erst frei, wenn du beim vorherigen auf „Erledigt“ bzw. „Fertig gelesen“ drückst.";
   try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
 }
 const toast=document.createElement("div");toast.id="toast";document.body.appendChild(toast);let tt;
