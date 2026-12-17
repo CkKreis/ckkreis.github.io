@@ -28,6 +28,10 @@ label.f textarea{min-height:84px;padding:10px 12px;resize:vertical}
 #upmsg{margin-top:10px;font-weight:600;font-size:15px}
 #upmsg.ok{color:#1f7a1f}#upmsg.err{color:#b00020}
 small{color:var(--mut);font-size:14px;display:block;margin-top:10px}
+h2 .nr{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;border-radius:50%;background:var(--acc);color:#fff;font-size:.8em;vertical-align:.08em;margin-right:4px}
+.formbox{margin-top:14px;border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.formbox iframe{display:block;width:100%;height:min(1200px,85vh);min-height:620px;border:0}
+.card a{color:var(--acc);font-weight:600}
 footer{color:var(--mut);font-size:13px;margin-top:30px}
 </style></head>
 <body>
@@ -38,14 +42,15 @@ footer{color:var(--mut);font-size:13px;margin-top:30px}
 <div class="wrap">
 
 <div class="card">
-  <h2>Anliegen melden</h2>
-  <p>Fragen, Wünsche oder Meldungen an die Personalverwaltung über das Formular.</p>
-  <a class="btn" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=VINX1dxSlkyMgHXCJ4ZF8y3xNXwIlX5DrV3x_IOml9pUMUJRTjdVNEJUQzhNQlJOREI0NFVIOFA0Mi4u" target="_blank" rel="noopener">Zum Formular</a>
+  <h2><span class="nr">1</span> Anliegen melden</h2>
+  <p>Fülle das Formular aus und drücke unten im Formular auf „Absenden“.</p>
+  <div class="formbox"><iframe src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=VINX1dxSlkyMgHXCJ4ZF8y3xNXwIlX5DrV3x_IOml9pUMUJRTjdVNEJUQzhNQlJOREI0NFVIOFA0Mi4u&amp;embed=true" title="Formular Anliegen melden" loading="lazy" allowfullscreen></iframe></div>
+  <p class="note">Formular wird nicht angezeigt? <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=VINX1dxSlkyMgHXCJ4ZF8y3xNXwIlX5DrV3x_IOml9pUMUJRTjdVNEJUQzhNQlJOREI0NFVIOFA0Mi4u" target="_blank" rel="noopener">Formular in neuem Fenster öffnen</a></p>
 </div>
 
 <div class="card" id="upcard">
-  <h2>Dokument oder Bild hochladen</h2>
-  <p>Zum Beispiel Krankmeldung, Bescheinigung oder neue Unterlagen. Jede Seite gut lesbar fotografieren oder scannen und direkt hier hochladen.</p>
+  <h2><span class="nr">2</span> Dokument oder Bild dazu hochladen</h2>
+  <p>Gehört zu deinem Anliegen ein Dokument? Dann hier hochladen. Zum Beispiel Krankmeldung, Bescheinigung oder neue Unterlagen. Jede Seite gut lesbar fotografieren oder scannen und direkt hier hochladen.</p>
   <p class="note">Benenne jede Datei mit deinem Namen, z. B. „Max-Mustermann-Krankmeldung“.</p>
   <label class="f">Dein Vor- und Nachname <span class="req">* Pflichtfeld</span><input id="upname" autocomplete="name" placeholder="z. B. Max Mustermann"></label>
   <label class="f">Dein Laden <span class="req">* Pflichtfeld</span><select id="upladen">
