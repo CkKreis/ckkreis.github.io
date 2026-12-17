@@ -16,6 +16,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI","Se
 .sec h2{margin:0;font-size:19px;font-weight:600}
 .sec>p{margin:6px 0 0;color:var(--mut)}
 .q{display:block;margin-top:22px}
+#uplist{font-weight:600}
+[hidden]{display:none!important}
 .q .t{font-weight:600;font-size:15px;display:block}
 .q .t b{font-weight:600;margin-right:4px}
 .req{color:#a4262c;margin-left:2px}
@@ -44,23 +46,24 @@ footer{color:var(--mut);font-size:12px;text-align:center;margin-top:22px}
 </div>
 
 <div class="sec" id="upcard">
-  <h2>1. Dokument hochladen</h2>
-  <p>Zum Beispiel Krankmeldung, Bescheinigung oder neue Unterlagen. Jede Seite gut lesbar fotografieren oder scannen. Hast du kein Dokument, mach direkt bei 2. weiter.</p>
-  <label class="q"><span class="t">Dein Vor- und Nachname<span class="req">*</span></span><input id="upname" autocomplete="name" placeholder="Antwort eingeben"></label>
-  <label class="q"><span class="t">Dein Laden<span class="req">*</span></span><select id="upladen">
-    <option value="">Option auswählen</option>
-    <option>Subway Bochum</option><option>Subway Dortmund</option><option>immergrün</option><option>Café WB</option>
-  </select></label>
-  <label class="btn out" for="upfiles">📷 Fotos / Dateien auswählen</label>
+  <h2>Dokument hochladen</h2>
+  <p>Krankmeldung, Bescheinigung oder andere Unterlagen? Hier abfotografieren und hochladen. Kein Dokument? Dann einfach unten das Formular ausfüllen.</p>
+  <label class="btn out" for="upfiles">📷 Dokument hochladen</label>
   <input type="file" id="upfiles" multiple accept="image/*,application/pdf" hidden>
-  <div id="uplist"></div>
-  <div><button type="button" class="btn" id="upgo">Hochladen</button></div>
+  <div id="updetail" hidden>
+    <div id="uplist"></div>
+    <label class="q"><span class="t">Dein Vor- und Nachname<span class="req">*</span></span><input id="upname" autocomplete="name" placeholder="Antwort eingeben"></label>
+    <label class="q"><span class="t">Dein Laden<span class="req">*</span></span><select id="upladen">
+      <option value="">Option auswählen</option>
+      <option>Subway Bochum</option><option>Subway Dortmund</option><option>immergrün</option><option>Café WB</option>
+    </select></label>
+    <div><button type="button" class="btn" id="upgo">Jetzt hochladen</button></div>
+  </div>
   <div id="upmsg" role="status"></div>
-  <p class="note">Deine Dateien sieht nur die Personalverwaltung.</p>
 </div>
 
 <div class="sec">
-  <h2>2. Anliegen melden</h2>
+  <h2>Anliegen melden</h2>
   <p>Fülle das Formular aus und drücke unten auf „Senden“.</p>
   <div class="formbox"><iframe src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=VINX1dxSlkyMgHXCJ4ZF8y3xNXwIlX5DrV3x_IOml9pUMUJRTjdVNEJUQzhNQlJOREI0NFVIOFA0Mi4u&amp;embed=true" title="Formular Anliegen melden" loading="lazy" allowfullscreen></iframe></div>
 </div>
@@ -75,7 +78,7 @@ const ORDNER={"Subway Bochum":"Subway","Subway Dortmund":"Subway","immergrün":"
 const $=i=>document.getElementById(i);
 let files=[];
 const esc=s=>s.replace(/[<>&]/g,"");
-$("upfiles").addEventListener("change",()=>{files=[...$("upfiles").files];$("uplist").innerHTML=files.map(f=>"• "+esc(f.name)).join("<br>");$("upmsg").textContent="";$("upmsg").className=""});
+$("upfiles").addEventListener("change",()=>{files=[...$("upfiles").files];$("uplist").innerHTML=files.map(f=>"• "+esc(f.name)).join("<br>");$("upmsg").textContent="";$("upmsg").className="";$("updetail").hidden=!files.length});
 function b64(blob){return new Promise((r,j)=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(",")[1]);fr.onerror=j;fr.readAsDataURL(blob)})}
 async function shrink(f){
   if(!/^image\//.test(f.type)||f.size<1.5e6)return f;
@@ -97,10 +100,10 @@ $("upgo").addEventListener("click",async()=>{
   for(let i=0;i<files.length;i++){
     m.textContent="Wird hochgeladen … "+(i+1)+" von "+files.length;
     try{const f=await shrink(files[i]);await send(name,laden,{name:pre+f.name,type:f.type,data:await b64(f)});ok++}
-    catch(err){m.className="err";m.textContent="Fehler bei „"+files[i].name+"“. Bitte nochmal auf „Hochladen“ drücken. ("+ok+" von "+files.length+" geschafft)";files=files.slice(i);$("uplist").innerHTML=files.map(f=>"• "+esc(f.name)).join("<br>");$("upgo").disabled=false;return}
+    catch(err){m.className="err";m.textContent="Fehler bei „"+files[i].name+"“. Bitte nochmal auf „Jetzt hochladen“ drücken. ("+ok+" von "+files.length+" geschafft)";files=files.slice(i);$("uplist").innerHTML=files.map(f=>"• "+esc(f.name)).join("<br>");$("upgo").disabled=false;return}
   }
   m.className="ok";m.textContent="✓ Hochgeladen ("+ok+" "+(ok===1?"Datei":"Dateien")+"). Deine Unterlagen sind bei der Personalverwaltung angekommen. Jetzt unten das Formular ausfüllen.";
-  files=[];$("upfiles").value="";$("uplist").innerHTML="";$("upgo").disabled=false;
+  files=[];$("upfiles").value="";$("uplist").innerHTML="";$("upgo").disabled=false;$("updetail").hidden=true;
 });
 }
 </script>
